@@ -4,6 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { Toaster } from 'react-hot-toast';
 import { AuditModalProvider } from './context/AuditModalContext';
 import Navbar from './components/Navbar';
+import PreloaderIntro from './components/PreloaderIntro';
 import MobileStickyCTA from './components/MobileStickyCTA';
 import { LeadEstimatorModal } from './components/LeadEstimator';
 import Footer from './components/Footer';
@@ -30,6 +31,7 @@ function App() {
   return (
     <HelmetProvider>
       <AuditModalProvider>
+        <PreloaderIntro />
         <Router>
           <ScrollToTopOnRoute />
           <div className="app-container">
