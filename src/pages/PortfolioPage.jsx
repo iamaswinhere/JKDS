@@ -1,38 +1,43 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
-import { NavHashLink } from 'react-router-hash-link';
-import { ArrowRight, ExternalLink, Code2 } from 'lucide-react';
-import { projects } from '../data/projects';
+import { ArrowRight, ExternalLink, Code2, CheckCircle2, Calendar } from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+import { CASE_STUDIES, ROUTE_META } from '../config/siteConfig';
+import { useAuditModal } from '../context/AuditModalContext';
 import './PortfolioPage.css';
+import '../components/CaseStudies.css';
 
-const categories = ['All', 'Web Development', 'Mobile Apps', 'SaaS & Software', 'Content & AI'];
+const categories = ['All', 'Web Development', 'SaaS & Software'];
 
 const PortfolioPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const { openAuditModal } = useAuditModal();
+  const meta = ROUTE_META['/portfolio'];
 
   const filteredItems =
     selectedCategory === 'All'
-      ? projects
-      : projects.filter((item) => item.category === selectedCategory);
+      ? CASE_STUDIES
+      : CASE_STUDIES.filter((item) => item.category === selectedCategory);
 
   return (
     <main className="portfolio-page">
-      <Helmet>
-        <title>Portfolio | Web Design &amp; Software Projects in Palakkad — JK Digital Solutions</title>
-        <meta
-          name="description"
-          content="Explore websites, mobile apps, custom software, and digital marketing projects built by JK Digital Solutions in Alathur, Palakkad, Kerala."
-        />
-      </Helmet>
+      <SEOHead
+        title={meta.title}
+        description={meta.description}
+        canonicalPath="/portfolio"
+      />
 
       <section className="portfolio-hero">
         <div className="container">
-          <h2 className="section-title">
-            Our <span className="text-gradient">Portfolio</span>
-          </h2>
+          <div style={{ textAlign: 'center' }}>
+            <span className="section-eyebrow">Verified Client Builds</span>
+          </div>
+          <h1 className="section-title">
+            Result-Driven <span className="text-gradient">Case Studies</span>
+          </h1>
           <p className="section-subtitle">
-            Projects we&apos;ve designed and developed across web, mobile, and custom software.
+            Explore how we solve speed, credibility, and lead-capture bottlenecks for brands
+            across Kerala, Coimbatore, India, and the GCC.
           </p>
 
           <div className="portfolio-filters">
@@ -52,84 +57,97 @@ const PortfolioPage = () => {
 
       <section className="portfolio-grid-section">
         <div className="container">
-          <div className="portfolio-grid">
-            {filteredItems.map((project) => (
-              <article key={project.id} className="portfolio-card glass-panel">
-                {project.image && (
-                  <div className="featured-project-image-wrap">
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="featured-project-image"
-                    />
-                  </div>
-                )}
+          <div className="case-studies-grid">
+            {filteredItems.map((study) => (
+              <article key={study.id} className="case-study-card glass-panel hover-scale">
+                <div className="case-study-media">
+                  <img
+                    src={study.image}
+                    alt={study.title}
+                    className="case-study-img"
+                  />
+                  <span className="case-study-category">{study.category}</span>
+                </div>
 
-                <div className="portfolio-card-top">
-                  <span className="portfolio-category-pill">{project.category}</span>
-                  {project.liveUrl &&
-                    (project.isInternalRoute ? (
+                <div className="case-study-body">
+                  <div className="case-study-title-row">
+                    <h2 className="case-study-title">{study.name}</h2>
+                    {study.isInternalRoute ? (
                       <Link
-                        to={project.liveUrl}
-                        className="featured-project-ext"
-                        aria-label={`Open ${project.title}`}
+                        to={study.liveUrl}
+                        className="case-study-live-btn"
+                        aria-label={`Open ${study.name}`}
                       >
-                        <ExternalLink size={18} />
+                        <span>Explore</span>
+                        <ExternalLink size={14} />
                       </Link>
                     ) : (
                       <a
-                        href={project.liveUrl}
+                        href={study.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="featured-project-ext"
-                        aria-label={`Visit ${project.title}`}
+                        className="case-study-live-btn"
+                        aria-label={`Visit ${study.name}`}
                       >
-                        <ExternalLink size={18} />
+                        <span>Live Site</span>
+                        <ExternalLink size={14} />
                       </a>
+                    )}
+                  </div>
+
+                  <div className="case-study-psr">
+                    <div className="psr-block">
+                      <span className="psr-label psr-problem">Problem</span>
+                      <p>{study.problem}</p>
+                    </div>
+                    <div className="psr-block">
+                      <span className="psr-label psr-solution">Solution</span>
+                      <p>{study.solution}</p>
+                    </div>
+                    <div className="psr-block">
+                      <span className="psr-label psr-result">Business Result</span>
+                      <p>{study.result}</p>
+                    </div>
+                  </div>
+
+                  <div className="case-study-outcomes">
+                    {study.outcomeBadges.map((badge) => (
+                      <span key={badge} className="outcome-badge">
+                        <CheckCircle2 size={13} />
+                        <span>{badge}</span>
+                      </span>
                     ))}
+                  </div>
+
+                  <div className="case-study-stack">
+                    {study.techStack.map((tech) => (
+                      <span key={tech} className="stack-pill">
+                        <Code2 size={12} /> {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-
-                <h3 className="portfolio-card-title">{project.title}</h3>
-                <p className="portfolio-card-summary">{project.description}</p>
-
-                <div className="portfolio-tags">
-                  {project.techStack.map((tag, idx) => (
-                    <span key={idx} className="portfolio-tag">
-                      <Code2 size={12} style={{ marginRight: '4px', verticalAlign: 'middle' }} />
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {project.liveUrl &&
-                  (project.isInternalRoute ? (
-                    <Link to={project.liveUrl} className="portfolio-card-link">
-                      View Project <ArrowRight size={16} />
-                    </Link>
-                  ) : (
-                    <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="portfolio-card-link"
-                    >
-                      Visit Live Site <ArrowRight size={16} />
-                    </a>
-                  ))}
               </article>
             ))}
           </div>
 
-          <div className="portfolio-cta glass-panel">
-            <h3 className="portfolio-cta-title">
-              Have a Project <span className="text-gradient">in Mind</span>?
-            </h3>
-            <p className="portfolio-cta-desc">
-              Let&apos;s build your next website, mobile app, or custom software platform.
-            </p>
-            <NavHashLink to="/#contact" smooth={true} className="btn btn-primary hover-scale">
-              Start Your Project <ArrowRight size={18} />
-            </NavHashLink>
+          <div className="case-studies-cta glass-panel">
+            <div className="case-studies-cta-copy">
+              <h3>Want results like these for your business?</h3>
+              <p>
+                Book a free 5-minute website audit and strategy call to map out your fastest
+                path to daily leads.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => openAuditModal()}
+              className="btn btn-primary btn-lg"
+            >
+              <Calendar size={18} />
+              <span>Book a Free Strategy Call</span>
+              <ArrowRight size={17} />
+            </button>
           </div>
         </div>
       </section>

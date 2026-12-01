@@ -1,84 +1,91 @@
-import { Monitor, Smartphone, Share2, TrendingUp, Search, Video, Sparkles, Code2, Wrench } from 'lucide-react';
+import React from 'react';
+import {
+  Monitor,
+  ShoppingBag,
+  Search,
+  Code2,
+  Sparkles,
+  Smartphone,
+  ArrowRight,
+  Check,
+} from 'lucide-react';
+import { SERVICES_CATALOG } from '../config/siteConfig';
+import { useAuditModal } from '../context/AuditModalContext';
 import './Services.css';
 
-const Services = () => {
-  const servicesList = [
-    {
-      title: 'Website Development',
-      description: 'High-performance, beautifully designed websites built with modern frameworks to convert visitors into customers.',
-      icon: <Monitor size={32} color="var(--accent-primary)" />
-    },
-    {
-      title: 'Mobile App Development',
-      description: 'Native and cross-platform mobile applications that provide seamless user experiences on any device.',
-      icon: <Smartphone size={32} color="var(--accent-secondary)" />
-    },
-    {
-      title: 'Social Media Handling',
-      description: 'Comprehensive management of your social profiles to maintain a consistent and engaging brand voice.',
-      icon: <Share2 size={32} color="#f43f5e" />
-    },
-    {
-      title: 'Social Media Growth',
-      description: 'Strategic campaigns and viral content creation designed to rapidly expand your audience and reach.',
-      icon: <TrendingUp size={32} color="#10b981" />
-    },
-    {
-      title: 'SEO',
-      description: 'Advanced search engine optimization to ensure your brand ranks at the top of Google for relevant keywords.',
-      icon: <Search size={32} color="#f59e0b" />
-    },
-    {
-      title: 'Content Creation',
-      description: 'Engaging reels, promotional videos, and creative visual storytelling crafted to captivate your audience.',
-      icon: <Video size={32} color="#a855f7" />
-    },
-    {
-      title: 'AI Content Creation',
-      description: 'Next-generation AI-powered videos, visuals, and copywriting to scale your brand content faster.',
-      icon: <Sparkles size={32} color="#06b6d4" />
-    },
-    {
-      title: 'Custom Software',
-      description: 'Tailored software solutions and internal tools engineered to streamline your unique business workflows.',
-      icon: <Code2 size={32} color="#3b82f6" />
-    },
-    {
-      title: 'Website Maintenance',
-      description: 'Ongoing updates, security monitoring, backups, and performance tuning to keep your site running smoothly.',
-      icon: <Wrench size={32} color="#ec4899" />
-    }
-  ];
+const iconMap = {
+  Monitor,
+  ShoppingBag,
+  Search,
+  Code2,
+  Sparkles,
+  Smartphone,
+};
 
-  const handleCardClick = (title) => {
-    const text = `Hi JK Digital Solutions, I am interested in your ${title} services.`;
-    const whatsappUrl = `https://wa.me/918921809791?text=${encodeURIComponent(text)}`;
-    window.open(whatsappUrl, '_blank');
-  };
+const Services = ({ id = 'services' }) => {
+  const { openAuditModal } = useAuditModal();
 
   return (
-    <section id="services" className="services-section">
+    <section id={id} className="services-section">
       <div className="container">
-        <h2 className="section-title">Our <span className="text-gradient">Services</span></h2>
-        <p className="section-subtitle">
-          End-to-end digital solutions designed to scale your business and dominate your industry.
-        </p>
-        
+        <div className="services-header">
+          <span className="section-eyebrow">
+            Web Development Agency in Palakkad &amp; Kerala
+          </span>
+          <h2 className="section-title">
+            Web Apps, Shopify &amp;{' '}
+            <span className="text-gradient">Digital Marketing &amp; SEO Services Kerala</span>
+          </h2>
+          <p className="section-subtitle">
+            Serving ambitious brands as custom website &amp; Shopify developers in Coimbatore,
+            Palakkad, Thrissur, Kochi, and the GCC—built for speed, search visibility, and
+            consistent B2B inquiries.
+          </p>
+        </div>
+
         <div className="services-grid">
-          {servicesList.map((service, index) => (
-            <div 
-              key={index} 
-              className="service-card glass-panel"
-              onClick={() => handleCardClick(service.title)}
-              style={{ cursor: 'pointer' }}
-            >
-              <div className="service-icon">
-                {service.icon}
-              </div>
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-description">{service.description}</p>
-            </div>
-          ))}
+          {SERVICES_CATALOG.map((service) => {
+            const Icon = iconMap[service.icon] || Monitor;
+            return (
+              <article key={service.id} className="service-card glass-panel hover-scale">
+                <div
+                  className="service-icon"
+                  style={{
+                    color: service.accent,
+                    borderColor: `${service.accent}33`,
+                    background: `${service.accent}14`,
+                  }}
+                >
+                  <Icon size={26} />
+                </div>
+
+                <h3 className="service-title">{service.title}</h3>
+                <p className="service-description">{service.description}</p>
+
+                <ul className="service-highlights">
+                  {service.highlights.map((item) => (
+                    <li key={item}>
+                      <Check size={14} className="service-check" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    openAuditModal({
+                      serviceIds: [service.estimatorServiceId],
+                    })
+                  }
+                  className="service-card-cta"
+                >
+                  <span>Get Estimate for {service.shortTitle}</span>
+                  <ArrowRight size={15} />
+                </button>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

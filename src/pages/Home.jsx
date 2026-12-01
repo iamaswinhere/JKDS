@@ -1,29 +1,33 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import SEOHead from '../components/SEOHead';
 import Hero from '../components/Hero';
-import About from '../components/About';
-import FeaturedProjects from '../components/FeaturedProjects';
+import Services from '../components/Services';
+import CaseStudies from '../components/CaseStudies';
+import Pricing from '../components/Pricing';
+import LeadEstimator from '../components/LeadEstimator';
 import Testimonials from '../components/Testimonials';
+import FAQ from '../components/FAQ';
 import Founder from '../components/Founder';
-import Contact from '../components/Contact';
+import { ROUTE_META } from '../config/siteConfig';
 
 const Home = () => {
+  const meta = ROUTE_META['/'];
+
   return (
     <main>
-      <Helmet>
-        <title>JK Digital Solutions | Best Digital Marketing &amp; Web Design Agency in Alathur, Palakkad</title>
-        <meta
-          name="description"
-          content="Looking for the best digital marketing and web design agency in Alathur or Palakkad? JK Digital Solutions builds high-converting websites, mobile apps, local SEO, and AI content."
-        />
-        <link rel="canonical" href="https://jkdigitalsolutions.com/" />
-      </Helmet>
+      <SEOHead
+        title={meta.title}
+        description={meta.description}
+        canonicalPath="/"
+      />
       <Hero />
-      <About />
-      <FeaturedProjects />
+      <Services />
+      <CaseStudies />
+      <Pricing />
+      <LeadEstimator id="free-audit" />
       <Testimonials />
+      <FAQ id="faq" />
       <Founder />
-      <Contact />
     </main>
   );
 };

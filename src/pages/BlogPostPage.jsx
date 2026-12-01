@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import SEOHead from '../components/SEOHead';
 import { NavHashLink } from 'react-router-hash-link';
 import toast from 'react-hot-toast';
 import {
@@ -100,10 +100,12 @@ const BlogPostPage = () => {
 
   return (
     <main className="blog-page blog-post-page">
-      <Helmet>
-        <title>{post.title} | JK Digital Solutions Blog</title>
-        <meta name="description" content={post.excerpt} />
-      </Helmet>
+      <SEOHead
+        title={`${post.title} | JK Digital Solutions Blog`}
+        description={post.excerpt}
+        canonicalPath={`/blog/${post.slug}`}
+        ogType="article"
+      />
 
       {/* Reading Progress Bar */}
       <div className="reading-progress-track" aria-hidden="true">

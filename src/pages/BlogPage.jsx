@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import { NavHashLink } from 'react-router-hash-link';
 import { Calendar, Clock, ArrowRight, Sparkles } from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+import { ROUTE_META } from '../config/siteConfig';
 import { blogPosts } from '../data/blogPosts';
 import './BlogPage.css';
 
@@ -10,6 +11,7 @@ const categories = ['All', 'Instagram & Content', 'Web & SEO', 'AI, Tech & Caree
 
 const BlogPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const meta = ROUTE_META['/blog'];
 
   const filteredPosts =
     selectedCategory === 'All'
@@ -21,13 +23,11 @@ const BlogPage = () => {
 
   return (
     <main className="blog-page">
-      <Helmet>
-        <title>Blog | Digital Marketing, SEO &amp; Web Design Tips — JK Digital Solutions Palakkad</title>
-        <meta
-          name="description"
-          content="Practical insights in English & Malayalam on Instagram growth, AI content creation, web design, and local SEO for businesses in Alathur, Palakkad, and Kerala."
-        />
-      </Helmet>
+      <SEOHead
+        title={meta.title}
+        description={meta.description}
+        canonicalPath="/blog"
+      />
 
       <section className="blog-hero">
         <div className="container">

@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { NavHashLink } from 'react-router-hash-link';
 import {
   Users,
@@ -12,6 +11,8 @@ import {
   CheckCircle2,
   Dumbbell
 } from 'lucide-react';
+import SEOHead from '../components/SEOHead';
+import { ROUTE_META } from '../config/siteConfig';
 import Product from '../components/Product';
 import './ProductPage.css';
 
@@ -82,15 +83,15 @@ const audiences = [
 ];
 
 const ProductPage = () => {
+  const meta = ROUTE_META['/product'];
+
   return (
     <main className="product-page">
-      <Helmet>
-        <title>GymOS Product | JK Digital Solutions</title>
-        <meta
-          name="description"
-          content="Explore GymOS by JK Digital Solutions — modern gym management software for member tracking, billing, access control, and real-time analytics."
-        />
-      </Helmet>
+      <SEOHead
+        title={meta.title}
+        description={meta.description}
+        canonicalPath="/product"
+      />
 
       <Product />
 

@@ -1,66 +1,69 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Helmet, HelmetProvider } from 'react-helmet-async';
+import React, { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import { Toaster } from 'react-hot-toast';
-import Header from './components/Header';
+import { AuditModalProvider } from './context/AuditModalContext';
+import Navbar from './components/Navbar';
+import MobileStickyCTA from './components/MobileStickyCTA';
+import { LeadEstimatorModal } from './components/LeadEstimator';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import ServicesPage from './pages/ServicesPage';
+import PortfolioPage from './pages/PortfolioPage';
+import PricingPage from './pages/PricingPage';
+import ContactPage from './pages/ContactPage';
 import BlogPage from './pages/BlogPage';
 import BlogPostPage from './pages/BlogPostPage';
 import ProductPage from './pages/ProductPage';
-import PortfolioPage from './pages/PortfolioPage';
+
+const ScrollToTopOnRoute = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [pathname, hash]);
+  return null;
+};
 
 function App() {
   return (
     <HelmetProvider>
-      <Router>
-        <div className="app-container">
-          <Helmet>
-            <title>JK Digital Solutions | Web Design &amp; Digital Marketing Agency in Alathur, Palakkad</title>
-            <meta name="description" content="JK Digital Solutions is a leading digital marketing, SEO, web design, mobile app, and AI content creation agency in Alathur, Palakkad, Kerala." />
-            <meta name="keywords" content="digital marketing agency in Palakkad, web design company in Alathur, web development Palakkad, SEO agency Palakkad, social media marketing Alathur, custom software Kerala, GymOS, JK Digital Solutions" />
-            
-            {/* Open Graph / Facebook */}
-            <meta property="og:type" content="website" />
-            <meta property="og:locale" content="en_IN" />
-            <meta property="og:title" content="JK Digital Solutions | Web Design &amp; Digital Marketing in Alathur, Palakkad" />
-            <meta property="og:description" content="Helping businesses in Alathur, Palakkad, and across Kerala grow with high-converting websites, mobile apps, local SEO, and AI content." />
-            
-            {/* Twitter */}
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content="JK Digital Solutions | Alathur, Palakkad" />
-            <meta name="twitter:description" content="Web design, app development, local SEO, and digital marketing agency in Alathur, Palakkad." />
-            
-            <link rel="canonical" href="https://jkdigitalsolutions.com" />
-          </Helmet>
-          
-          <Toaster 
-            position="bottom-right" 
-            toastOptions={{
-              style: {
-                background: 'rgba(255, 255, 255, 0.1)',
-                backdropFilter: 'blur(12px)',
-                color: '#fff',
-                border: '1px solid rgba(255, 255, 255, 0.2)',
-              }
-            }} 
-          />
+      <AuditModalProvider>
+        <Router>
+          <ScrollToTopOnRoute />
+          <div className="app-container">
+            <Toaster
+              position="bottom-right"
+              toastOptions={{
+                style: {
+                  background: 'rgba(15, 23, 42, 0.92)',
+                  backdropFilter: 'blur(12px)',
+                  color: '#f8fafc',
+                  border: '1px solid rgba(6, 182, 212, 0.3)',
+                },
+              }}
+            />
 
-          <Header />
-          
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/services" element={<ServicesPage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:slug" element={<BlogPostPage />} />
-            <Route path="/product" element={<ProductPage />} />
-            <Route path="/portfolio" element={<PortfolioPage />} />
-          </Routes>
-          
-          <Footer />
-        </div>
-      </Router>
+            <Navbar />
+
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/portfolio" element={<PortfolioPage />} />
+              <Route path="/pricing" element={<PricingPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
+              <Route path="/product" element={<ProductPage />} />
+            </Routes>
+
+            <Footer />
+            <MobileStickyCTA />
+            <LeadEstimatorModal />
+          </div>
+        </Router>
+      </AuditModalProvider>
     </HelmetProvider>
   );
 }
